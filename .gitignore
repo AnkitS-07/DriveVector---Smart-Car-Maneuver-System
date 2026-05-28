@@ -1,0 +1,15 @@
+# Virtual environment
+.venv/
+
+# Videos
+*.mp4
+
+# Large model weights
+*.pt
+
+# Outputs
+outputs/
+
+# Python cache
+__pycache__/
+*.pyc
