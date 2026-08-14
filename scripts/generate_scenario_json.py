@@ -5,9 +5,7 @@ import os
 from ultralytics import YOLO
 from collections import defaultdict
 
-# -----------------------------
 # BASE PATH
-# -----------------------------
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 VIDEO_FOLDER = os.path.join(BASE_DIR, "input_videos")
@@ -16,15 +14,10 @@ MODEL_PATH = os.path.join(BASE_DIR, "yolov8n.pt")
 
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
-# -----------------------------
 # LOAD MODEL
-# -----------------------------
 model = YOLO(MODEL_PATH)
 
-# -----------------------------
 # HELPERS
-# -----------------------------
-
 # 🔥 Smooth trajectory (moving average)
 def smooth(values, window=5):
     if len(values) < window:
@@ -84,9 +77,7 @@ CLASS_NAMES = {
 
 IGNORE_CLASSES = {9}
 
-# -----------------------------
 # PROCESS VIDEOS
-# -----------------------------
 for video_file in os.listdir(VIDEO_FOLDER):
 
     if not video_file.endswith(".mp4"):
@@ -186,9 +177,7 @@ for video_file in os.listdir(VIDEO_FOLDER):
 
     cap.release()
 
-    # -----------------------------
     # CREATE ACTORS
-    # -----------------------------
     actors = []
 
     # Ego
@@ -254,10 +243,8 @@ for video_file in os.listdir(VIDEO_FOLDER):
 
         actors.append(actor)
         actor_id += 1
-
-    # -----------------------------
+        
     # JSON
-    # -----------------------------
     final_json = {
         "road": {
             "laneCount": 3,
